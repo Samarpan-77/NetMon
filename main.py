@@ -6,8 +6,6 @@ from analysis.stats import Stats
 from dashboard.app import run_dashboard
 from utils.logger import log
 from utils.controller import MonitorController
-from gui.main_gui import root
-
 monitoring = False
 capture_thread_started = False
 
@@ -18,8 +16,9 @@ def packet_handler(packet):
     if not packet.haslayer("IP"):
         return
 
+    src_ip = packet["IP"].src
     protocol, _ = analyze_packet(packet)
-    Stats.update(protocol)
+    Stats.update(protocol, src_ip)
 
 def start_monitoring():
     MonitorController.start()

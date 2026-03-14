@@ -12,10 +12,11 @@ class Stats:
     }
 
     @classmethod
-    def update(cls, protocol, src_ip):
+    def update(cls, protocol, src_ip=None):
         cls.total_packets += 1
         cls.protocol_count[protocol] += 1
-        AnomalyDetector.update(src_ip)
+        if src_ip is not None:
+            AnomalyDetector.update(src_ip)
 
     @classmethod
     def summary(cls):
